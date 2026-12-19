@@ -7,20 +7,20 @@ import { sitio } from '../data/sitio';
 import { archivo } from '../data/archivo';
 import foto from '../assets/catalina.jpg';
 // Imágenes que aparecen al pasar el mouse por cada servicio (mismo orden que sitio.servicios)
-import srv1 from '../assets/archivo/glimbelle.jpg';
+import srv1 from '../assets/srv-identidad.jpg';
 import srv2 from '../assets/icq24/portada.jpg';
 import srv3 from '../assets/financiate/post-2.jpg';
 import srv4 from '../assets/colores/portada.jpg';
-// Imágenes que flotan en la portada
-import flot1 from '../assets/financiate/post-1.jpg';
-import flot2 from '../assets/colores/p8.jpg';
-import flot3 from '../assets/archivo/ohmyclot.jpg';
+// Piezas que flotan en la portada: una por cada cosa que haces (web, logotipo, ilustración)
+import flot1 from '../assets/icq24/portada.jpg';
+import flot2 from '../assets/srv-identidad.jpg';
+import flot3 from '../assets/colores/portada.jpg';
 
 const proyectos = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
 const imgServicios = [srv1, srv2, srv3, srv4];
 const [nombre, apellido] = sitio.nombre.split(' ');
 const palabras = ['marcas', 'sitios web', 'contenido', 'libros'];
-const manifiesto = 'Uno diseño gráfico, código y gestión: creo la identidad, la llevo a la web y me aseguro de que llegue completa a quien la usa.';
+const manifiesto = 'Diseño la marca, la llevo a la web y me encargo de que todo funcione: del primer boceto a la última línea de código.';
 const mitad = Math.ceil(archivo.length / 2);
 const filas = [archivo.slice(0, mitad), archivo.slice(mitad)];
 ---
@@ -36,9 +36,18 @@ const filas = [archivo.slice(0, mitad), archivo.slice(mitad)];
 
     <!-- Piezas flotantes -->
     <div class="flotan" aria-hidden="true">
-      <Image src={flot1} alt="" width={360} class="flota flota--1" data-depth="-25" />
-      <Image src={flot2} alt="" width={360} class="flota flota--2" data-depth="40" />
-      <Image src={flot3} alt="" width={360} class="flota flota--3" data-depth="-55" />
+      <figure class="flota flota--1" data-depth="-25">
+        <Image src={flot1} alt="" width={640} />
+        <figcaption>Diseño web · ICQ24</figcaption>
+      </figure>
+      <figure class="flota flota--2" data-depth="40">
+        <Image src={flot2} alt="" width={360} />
+        <figcaption>Logotipo · Finánciate</figcaption>
+      </figure>
+      <figure class="flota flota--3" data-depth="-55">
+        <Image src={flot3} alt="" width={360} />
+        <figcaption>Ilustración · libro</figcaption>
+      </figure>
     </div>
 
     <div class="hero__in wrap">
@@ -75,7 +84,7 @@ const filas = [archivo.slice(0, mitad), archivo.slice(mitad)];
 
   <!-- ============ MANIFIESTO: las palabras se encienden al bajar ============ -->
   <section class="manifiesto wrap">
-    <p class="eyebrow">Lo que hago diferente</p>
+    <p class="eyebrow">Cómo trabajo</p>
     <p class="manifiesto__txt" aria-label={manifiesto}>
       {manifiesto.split(' ').map((w) => <span class="w" aria-hidden="true">{w} </span>)}
     </p>
@@ -153,8 +162,11 @@ const filas = [archivo.slice(0, mitad), archivo.slice(mitad)];
     <div class="sobre__txt">
       <p class="eyebrow" data-reveal>Sobre mí</p>
       <h2 data-reveal>Diseño con cabeza de <span class="acento">proyecto</span>.</h2>
-      <p data-reveal>Soy diseñadora industrial y especialista en gerencia de proyectos. Hoy diseño la web y la marca de ICQ24; antes trabajé en Finánciate y en FUNCA, y he ilustrado libros y creado identidades para marcas pequeñas.</p>
-      <p data-reveal>Uno diseño gráfico, código y gestión: creo la identidad, la llevo a la web y coordino la entrega. Fuera del trabajo, estoy con Ari, mi perrita, o en el cine.</p>
+      <p data-reveal>Soy diseñadora industrial y especialista en gerencia de proyectos. Creo identidades visuales, sitios web y contenido para redes, y los llevo de la idea a la pieza final.</p>
+      <p data-reveal>Mi fuerte es unir tres cosas que casi siempre van por separado: el diseño, el código y la gestión. Pienso cada pieza según cómo se va a usar, la construyo yo misma y organizo el proceso para entregar a tiempo.</p>
+      <ul class="sobre__skills" data-reveal>
+        {['Identidad visual', 'Logotipos', 'Diseño web', 'HTML · CSS · JS', 'Odoo', 'Motion y video', 'Ilustración', 'Gestión de proyectos'].map((h) => <li>{h}</li>)}
+      </ul>
       <ul class="sobre__datos" data-reveal>
         <li><span>Herramientas</span> Adobe Creative Suite, VS Code, Git, Odoo y herramientas con IA</li>
         <li><span>Idiomas</span> Español nativo · Inglés B2</li>
@@ -302,10 +314,12 @@ const filas = [archivo.slice(0, mitad), archivo.slice(mitad)];
 
   /* Piezas flotantes */
   .flotan { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-  .flota { position: absolute; border-radius: 14px; box-shadow: 0 30px 60px -25px rgb(60 20 70 / 0.35); object-fit: cover; animation: flota 7s ease-in-out infinite alternate, aparece 1.4s var(--ease) both; }
-  .flota--1 { width: clamp(110px, 12vw, 190px); aspect-ratio: 4/5; right: 9vw; top: 16vh; rotate: 7deg; animation-delay: 0s, 0.5s; }
-  .flota--2 { width: clamp(90px, 10vw, 160px); aspect-ratio: 1; right: 27vw; top: 9vh; rotate: -9deg; animation-delay: -2s, 0.7s; }
-  .flota--3 { width: clamp(100px, 11vw, 160px); aspect-ratio: 1; right: 30vw; bottom: 7vh; rotate: -5deg; animation-delay: -4s, 0.9s; }
+  .flota { position: absolute; margin: 0; animation: flota 7s ease-in-out infinite alternate, aparece 1.4s var(--ease) both; }
+  .flota :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; box-shadow: 0 30px 60px -25px rgb(60 20 70 / 0.35); }
+  .flota figcaption { position: absolute; left: 0.7rem; bottom: -0.9rem; padding: 0.35em 0.85em; border-radius: 999px; background: var(--blanco); color: var(--ink); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; box-shadow: 0 8px 20px -10px rgb(60 20 70 / 0.4); }
+  .flota--1 { width: clamp(190px, 21vw, 320px); aspect-ratio: 16 / 10.5; right: 5vw; top: 17vh; rotate: 4deg; animation-delay: 0s, 0.5s; }
+  .flota--2 { width: clamp(95px, 9vw, 145px); aspect-ratio: 4 / 5; right: 29vw; top: 11vh; rotate: -8deg; animation-delay: -2s, 0.7s; }
+  .flota--3 { width: clamp(100px, 10vw, 150px); aspect-ratio: 3 / 4; right: 31vw; bottom: 8vh; rotate: -5deg; animation-delay: -4s, 0.9s; }
   @keyframes flota { to { transform: translateY(-14px); } }
   @keyframes entra { from { opacity: 0; transform: translateY(30px); } }
   @keyframes aparece { from { opacity: 0; scale: 0.7; } }
@@ -334,9 +348,9 @@ const filas = [archivo.slice(0, mitad), archivo.slice(mitad)];
   @keyframes gira { to { rotate: 360deg; } }
 
   @media (max-width: 860px) {
-    .flota--2 { display: none; }
-    .flota--1 { top: 12vh; right: 6vw; }
-    .flota--3 { bottom: auto; top: 30vh; right: 18vw; }
+    .flota--1 { top: 12vh; right: 5vw; width: 52vw; }
+    .flota--2 { top: 11vh; right: auto; left: 6vw; width: 24vw; }
+    .flota--3 { bottom: auto; top: 29vh; right: 40vw; width: 22vw; }
     .blob--1 { width: 80vw; height: 80vw; }
     .blob--2 { width: 70vw; height: 70vw; }
     .hero { align-items: flex-end; }
@@ -418,6 +432,9 @@ const filas = [archivo.slice(0, mitad), archivo.slice(mitad)];
   .sobre__sticker { position: absolute; right: -1.5rem; bottom: 12%; display: grid; place-items: center; text-align: center; width: 8.5rem; aspect-ratio: 1; border-radius: 50%; background: var(--lila); color: var(--ink); font-weight: 600; line-height: 1.15; font-size: 1rem; rotate: -12deg; box-shadow: 0 18px 40px -18px rgb(60 20 70 / 0.5); animation: flota 4s ease-in-out infinite alternate; }
   .sobre h2 { font-size: var(--fs-h1); margin: 1.2rem 0 2rem; }
   .sobre__txt > p { color: var(--gris); max-width: 52ch; }
+  .sobre__skills { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .sobre__skills li { padding: 0.5em 1.1em; border-radius: 999px; background: var(--lila-suave); color: var(--lila-oscuro); font-size: 0.85rem; font-weight: 600; transition: background 0.3s, color 0.3s; }
+  .sobre__skills li:hover { background: var(--lila-oscuro); color: var(--blanco); }
   .sobre__datos { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 1rem; font-size: 0.95rem; }
   .sobre__datos li { border-top: 1px solid var(--gris-claro); padding-top: 1rem; display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; }
   .sobre__datos span { color: var(--gris); font-size: var(--fs-small); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
