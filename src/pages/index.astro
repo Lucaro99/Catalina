@@ -6,7 +6,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { sitio } from '../data/sitio';
 import { archivo } from '../data/archivo';
 import foto from '../assets/catalina.jpg';
-import '@fontsource-variable/dancing-script'; // letra manuscrita del sticker "Cata"
+import '@fontsource-variable/playfair-display'; // letra con serifa del sticker "Cata"
 // Imágenes que aparecen al pasar el mouse por cada servicio (mismo orden que sitio.servicios)
 import srv1 from '../assets/srv-identidad.jpg';
 import srv2 from '../assets/icq24/portada.jpg';
@@ -167,7 +167,7 @@ const filas = [archivo.slice(0, mitad), archivo.slice(mitad)];
       <div class="sobre__foto">
         <Image src={foto} alt={`Foto de ${sitio.nombre}`} widths={[400, 700]} sizes="(max-width: 860px) 80vw, 35vw" />
       </div>
-      <span class="sobre__sticker" aria-hidden="true"><span>Hola, soy</span><em>Cata</em></span>
+      <span class="sobre__sticker" aria-hidden="true"><span>Hola, soy</span><em>Cata <i>✦</i></em></span>
     </div>
     <div class="sobre__txt">
       <p class="eyebrow" data-reveal>Sobre mí</p>
@@ -488,7 +488,8 @@ const filas = [archivo.slice(0, mitad), archivo.slice(mitad)];
   .sobre__sticker { position: absolute; right: -1.5rem; bottom: 12%; display: grid; place-items: center; text-align: center; width: 8.5rem; aspect-ratio: 1; border-radius: 50%; background: var(--lila); color: var(--ink); font-weight: 600; line-height: 1.15; font-size: 1rem; rotate: -12deg; box-shadow: 0 18px 40px -18px rgb(60 20 70 / 0.5); animation: flota 4s ease-in-out infinite alternate; }
   .sobre__sticker { align-content: center; gap: 0.1rem; }
   .sobre__sticker span { font-size: 0.8rem; letter-spacing: 0.06em; }
-  .sobre__sticker em { font-family: 'Dancing Script Variable', cursive; font-style: normal; font-weight: 700; font-size: 2.8rem; line-height: 0.9; color: var(--ink); }
+  .sobre__sticker em { font-family: 'Playfair Display Variable', Georgia, serif; font-style: normal; font-weight: 500; font-size: 2.4rem; line-height: 1; letter-spacing: -0.01em; color: var(--ink); }
+  .sobre__sticker i { font-family: var(--font); font-style: normal; font-size: 0.55em; vertical-align: 0.35em; color: var(--ink); }
   .sobre h2 { font-size: var(--fs-h1); margin: 1.2rem 0 2rem; }
   .sobre__txt > p { color: var(--gris); max-width: 52ch; }
   .sobre__skills { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
@@ -501,7 +502,7 @@ const filas = [archivo.slice(0, mitad), archivo.slice(mitad)];
     .sobre { grid-template-columns: 1fr; }
     .sobre__foto-wrap { max-width: 420px; }
     .sobre__sticker { right: -0.5rem; width: 7rem; font-size: 0.9rem; }
-    .sobre__sticker em { font-size: 2.3rem; }
+    .sobre__sticker em { font-size: 2rem; }
     .sobre__datos li { grid-template-columns: 1fr; gap: 0.2rem; }
   }
 </style>
