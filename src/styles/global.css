@@ -1,0 +1,81 @@
+/* ==========================================================
+   Estilos globales · Portafolio Catalina Rodríguez
+   Cambia aquí colores, tipografía y espacios de todo el sitio.
+   ========================================================== */
+@import '@fontsource-variable/montserrat';
+
+:root {
+  /* Colores (brief: rosa lila, negro, gris) */
+  --ink: #151216;          /* negro principal */
+  --gris: #6b6570;         /* texto secundario */
+  --gris-claro: #e7e2e8;   /* bordes y líneas */
+  --bg: #fbf8fa;           /* fondo */
+  --blanco: #ffffff;
+  --lila: #cf9bd0;         /* acento rosa lila */
+  --lila-suave: #f3e6f1;   /* fondos suaves */
+  --lila-oscuro: #8e5a91;  /* acento sobre fondo claro (texto) */
+
+  /* Tipografía */
+  --font: 'Montserrat Variable', 'Century Gothic', system-ui, sans-serif;
+  --fs-display: clamp(3rem, 9vw, 9.5rem);
+  --fs-h1: clamp(2.4rem, 5.5vw, 5rem);
+  --fs-h2: clamp(1.8rem, 3.4vw, 3rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 1.0625rem;
+  --fs-small: 0.8125rem;
+
+  /* Espacios */
+  --pad: clamp(1.25rem, 4vw, 4rem);
+  --max: 1320px;
+  --radius: 18px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { margin: 0; line-height: 1.05; letter-spacing: -0.03em; font-weight: 300; }
+p { margin: 0 0 1em; }
+::selection { background: var(--lila); color: var(--ink); }
+
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+.eyebrow {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+.eyebrow::before { content: ''; display: inline-block; width: 1.6em; height: 1px; background: currentColor; vertical-align: middle; margin-right: 0.7em; }
+strong, b { font-weight: 650; }
+em.acento, .acento { font-style: normal; color: var(--lila-oscuro); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.6em;
+  padding: 0.95em 1.6em; border-radius: 999px;
+  background: var(--ink); color: var(--blanco);
+  font-weight: 600; font-size: 0.9rem; letter-spacing: 0.02em;
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.btn:hover { background: var(--lila-oscuro); }
+.btn--line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.btn--line:hover { background: var(--ink); color: var(--blanco); }
+
+/* Aparición al hacer scroll (la activa el script del layout) */
+[data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+[data-reveal].is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-reveal] { opacity: 1; transform: none; }
+}

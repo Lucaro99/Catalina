@@ -1,0 +1,7 @@
+# Configuración para Netlify: así sabe cómo construir y publicar la web.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"

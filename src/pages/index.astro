@@ -1,0 +1,430 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { sitio } from '../data/sitio';
+import { archivo } from '../data/archivo';
+import foto from '../assets/catalina.jpg';
+// Imágenes que aparecen al pasar el mouse por cada servicio (mismo orden que sitio.servicios)
+import srv1 from '../assets/archivo/glimbelle.jpg';
+import srv2 from '../assets/icq24/portada.jpg';
+import srv3 from '../assets/financiate/post-2.jpg';
+import srv4 from '../assets/colores/portada.jpg';
+// Imágenes que flotan en la portada
+import flot1 from '../assets/financiate/post-1.jpg';
+import flot2 from '../assets/colores/p8.jpg';
+import flot3 from '../assets/archivo/ohmyclot.jpg';
+
+const proyectos = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
+const imgServicios = [srv1, srv2, srv3, srv4];
+const [nombre, apellido] = sitio.nombre.split(' ');
+const palabras = ['marcas', 'sitios web', 'contenido', 'libros'];
+const manifiesto = 'Uno diseño gráfico, código y gestión: creo la identidad, la llevo a la web y me aseguro de que llegue completa a quien la usa.';
+const mitad = Math.ceil(archivo.length / 2);
+const filas = [archivo.slice(0, mitad), archivo.slice(mitad)];
+---
+<Base>
+  <!-- ============ PORTADA ============ -->
+  <section class="hero">
+    <!-- Formas orgánicas de fondo (se mueven con el mouse) -->
+    <div class="blobs" aria-hidden="true">
+      <span class="blob blob--1" data-depth="30"></span>
+      <span class="blob blob--2" data-depth="-45"></span>
+      <span class="blob blob--3" data-depth="20"></span>
+    </div>
+
+    <!-- Piezas flotantes -->
+    <div class="flotan" aria-hidden="true">
+      <Image src={flot1} alt="" width={360} class="flota flota--1" data-depth="-25" />
+      <Image src={flot2} alt="" width={360} class="flota flota--2" data-depth="40" />
+      <Image src={flot3} alt="" width={360} class="flota flota--3" data-depth="-55" />
+    </div>
+
+    <div class="hero__in wrap">
+      <p class="eyebrow hero__eyebrow">{sitio.cargo} · {sitio.ciudad}</p>
+
+      <!-- El nombre: cada letra se engrosa cuando el mouse se acerca -->
+      <h1 class="nombre" aria-label={sitio.nombre}>
+        <span class="nombre__linea" aria-hidden="true">
+          {[...nombre].map((l, i) => <span class="letra" style={`--i:${i}`}>{l}</span>)}
+        </span>
+        <span class="nombre__linea nombre__linea--2" aria-hidden="true">
+          {[...apellido].map((l, i) => <span class="letra" style={`--i:${i + nombre.length}`}>{l}</span>)}
+        </span>
+      </h1>
+
+      <div class="hero__foot">
+        <p class="frase">
+          Diseño&nbsp;<span class="rota" aria-live="polite">
+            {palabras.map((p, i) => <span class:list={['rota__p', { 'is-on': i === 0 }]}>{p}</span>)}
+          </span>
+          <br />que se ven bien y funcionan.
+        </p>
+
+        <a href="#proyectos" class="sello" aria-label="Ver proyectos" data-cursor="Bajar">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="circulo" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+            <text><textPath href="#circulo">Disponible para proyectos ✦ Hablemos ✦ </textPath></text>
+          </svg>
+          <span class="sello__flecha">↓</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MANIFIESTO: las palabras se encienden al bajar ============ -->
+  <section class="manifiesto wrap">
+    <p class="eyebrow">Lo que hago diferente</p>
+    <p class="manifiesto__txt" aria-label={manifiesto}>
+      {manifiesto.split(' ').map((w) => <span class="w" aria-hidden="true">{w} </span>)}
+    </p>
+  </section>
+
+  <!-- ============ PROYECTOS: bloque oscuro que se recorre de lado ============ -->
+  <section class="hz" id="proyectos">
+    <div class="hz__sticky">
+      <p class="hz__fondo" aria-hidden="true">Proyectos · Proyectos · Proyectos ·</p>
+      <div class="hz__head wrap">
+        <p class="eyebrow">Proyectos destacados</p>
+        <p class="hz__count"><span class="hz__current">01</span> / {String(proyectos.length).padStart(2, '0')}</p>
+      </div>
+      <div class="hz__track">
+        {proyectos.map((p, i) => (
+          <div class="hz__item"><ProjectCard p={p} n={i + 1} /></div>
+        ))}
+        <div class="hz__item hz__end">
+          <p class="eyebrow">Y más</p>
+          <p class="hz__end-text">Identidades, campañas y piezas del día a día.</p>
+          <a href="#archivo" class="btn btn--claro">Ver archivo <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hz__bar"><span></span></div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICIOS: lista grande, la imagen sigue al mouse ============ -->
+  <section class="servicios wrap">
+    <p class="eyebrow" data-reveal>Qué hago</p>
+    <ul class="srv">
+      {sitio.servicios.map((s, i) => (
+        <li class="srv__item" data-reveal data-img={i}>
+          <span class="srv__n">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="srv__t">{s.titulo}</h3>
+          <p class="srv__p">{s.texto}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="srv__preview" aria-hidden="true">
+      {imgServicios.map((img, i) => <Image src={img} alt="" width={520} class="srv__img" data-i={i} />)}
+    </div>
+  </section>
+
+  <!-- ============ ARCHIVO: dos cintas en direcciones opuestas ============ -->
+  <section class="archivo" id="archivo">
+    <div class="wrap archivo__head">
+      <p class="eyebrow" data-reveal>Archivo</p>
+      <h2 data-reveal>Piezas del <span class="acento">día a día</span></h2>
+    </div>
+    <div class="cintas">
+      {filas.map((fila, f) => (
+        <div class:list={['marquee', { 'marquee--rev': f === 1 }]} aria-label={f === 0 ? 'Piezas del archivo' : undefined} aria-hidden={f === 1 ? 'true' : undefined}>
+          <div class="marquee__track">
+            {[...fila, ...fila, ...fila].map((a, i) => (
+              <figure class="pieza" aria-hidden={i >= fila.length ? 'true' : undefined}>
+                <Image src={a.img} alt={a.titulo} width={560} class="pieza__img" />
+                <figcaption><strong>{a.titulo}</strong> {a.tipo}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============ SOBRE MÍ ============ -->
+  <section class="sobre wrap" id="sobre-mi">
+    <div class="sobre__foto-wrap" data-reveal>
+      <div class="sobre__foto">
+        <Image src={foto} alt={`Foto de ${sitio.nombre}`} widths={[400, 700]} sizes="(max-width: 860px) 80vw, 35vw" />
+      </div>
+      <span class="sobre__sticker" aria-hidden="true">Hola,<br />soy Cata ✦</span>
+    </div>
+    <div class="sobre__txt">
+      <p class="eyebrow" data-reveal>Sobre mí</p>
+      <h2 data-reveal>Diseño con cabeza de <span class="acento">proyecto</span>.</h2>
+      <p data-reveal>Soy diseñadora industrial y especialista en gerencia de proyectos. Hoy diseño la web y la marca de ICQ24; antes trabajé en Finánciate y en FUNCA, y he ilustrado libros y creado identidades para marcas pequeñas.</p>
+      <p data-reveal>Uno diseño gráfico, código y gestión: creo la identidad, la llevo a la web y coordino la entrega. Fuera del trabajo, estoy con Ari, mi perrita, o en el cine.</p>
+      <ul class="sobre__datos" data-reveal>
+        <li><span>Herramientas</span> Adobe Creative Suite, VS Code, Git, Odoo y herramientas con IA</li>
+        <li><span>Idiomas</span> Español nativo · Inglés B2</li>
+        <li><span>Estudios</span> Diseño Industrial y Esp. en Gerencia de Proyectos · Universidad El Bosque</li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+  /* ---------- PORTADA: letras, formas y piezas que siguen al mouse ---------- */
+  const letras = [...document.querySelectorAll<HTMLElement>('.letra')];
+  const capas = [...document.querySelectorAll<HTMLElement>('.hero [data-depth]')];
+  if (fine && motion) {
+    let mx = -9999, my = -9999;
+    let centros: { x: number; y: number }[] = [];
+    const medir = () => {
+      centros = letras.map((l) => {
+        const r = l.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 + scrollY };
+      });
+    };
+    medir();
+    addEventListener('resize', medir);
+    document.fonts?.ready.then(medir);
+    addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
+
+    let px = 0, py = 0;
+    const loop = () => {
+      // Grosor de cada letra según la distancia al mouse (Montserrat variable: 200 → 800)
+      letras.forEach((l, i) => {
+        const c = centros[i]; if (!c) return;
+        const d = Math.hypot(mx - c.x, my + scrollY - c.y);
+        const w = 200 + 600 * Math.max(0, 1 - d / 320);
+        l.style.fontVariationSettings = `'wght' ${w.toFixed(0)}`;
+      });
+      // Movimiento suave de formas y piezas
+      const tx = mx < 0 ? 0 : mx / innerWidth - 0.5;
+      const ty = my < 0 ? 0 : my / innerHeight - 0.5;
+      px += (tx - px) * 0.06; py += (ty - py) * 0.06;
+      capas.forEach((c) => {
+        const k = Number(c.dataset.depth);
+        c.style.translate = `${(px * k).toFixed(1)}px ${(py * k).toFixed(1)}px`;
+      });
+      requestAnimationFrame(loop);
+    };
+    loop();
+  }
+
+  /* ---------- PORTADA: palabra que rota ---------- */
+  const pals = [...document.querySelectorAll<HTMLElement>('.rota__p')];
+  if (pals.length && motion) {
+    let k = 0;
+    setInterval(() => {
+      pals[k].classList.remove('is-on'); pals[k].classList.add('is-out');
+      const prev = pals[k];
+      setTimeout(() => prev.classList.remove('is-out'), 700);
+      k = (k + 1) % pals.length;
+      pals[k].classList.add('is-on');
+    }, 2200);
+  }
+
+  /* ---------- MANIFIESTO: palabras que se encienden ---------- */
+  const man = document.querySelector<HTMLElement>('.manifiesto__txt');
+  const ws = man ? [...man.querySelectorAll<HTMLElement>('.w')] : [];
+
+  /* ---------- PROYECTOS: scroll lateral (solo escritorio) ---------- */
+  const sec = document.querySelector<HTMLElement>('.hz');
+  const track = sec?.querySelector<HTMLElement>('.hz__track');
+  const fondo = sec?.querySelector<HTMLElement>('.hz__fondo');
+  const bar = sec?.querySelector<HTMLElement>('.hz__bar span');
+  const current = sec?.querySelector<HTMLElement>('.hz__current');
+  const mq = matchMedia('(min-width: 861px) and (prefers-reduced-motion: no-preference)');
+  const total = sec ? sec.querySelectorAll('.hz__item:not(.hz__end)').length : 1;
+
+  function update() {
+    // Manifiesto
+    if (man) {
+      const r = man.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35)));
+      const n = motion ? Math.round(p * ws.length) : ws.length;
+      ws.forEach((w, i) => w.classList.toggle('is-on', i < n));
+    }
+    // Proyectos
+    if (!sec || !track) return;
+    if (!mq.matches) { track.style.transform = ''; sec.style.height = ''; return; }
+    const max = track.scrollWidth - innerWidth;
+    sec.style.height = `${max + innerHeight}px`;
+    const r = sec.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / (sec.offsetHeight - innerHeight)));
+    track.style.transform = `translate3d(${-p * max}px,0,0)`;
+    if (fondo) fondo.style.transform = `translate3d(${-p * max * 0.35}px,0,0)`;
+    if (bar) bar.style.transform = `scaleX(${p})`;
+    if (current) current.textContent = String(Math.min(total, Math.floor(p * total) + 1)).padStart(2, '0');
+  }
+  update();
+  addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  addEventListener('resize', update);
+  mq.addEventListener('change', update);
+
+  /* ---------- SERVICIOS: la imagen sigue al mouse ---------- */
+  const srv = document.querySelector<HTMLElement>('.servicios');
+  const prev = document.querySelector<HTMLElement>('.srv__preview');
+  if (fine && motion && srv && prev) {
+    const imgs = [...prev.querySelectorAll<HTMLElement>('.srv__img')];
+    let x = 0, y = 0, cx = 0, cy = 0, activo = false;
+    srv.querySelectorAll<HTMLElement>('.srv__item').forEach((it) => {
+      it.addEventListener('mouseenter', () => {
+        activo = true; prev.classList.add('is-on');
+        imgs.forEach((im) => im.classList.toggle('is-on', im.dataset.i === it.dataset.img));
+      });
+    });
+    srv.querySelector('.srv')?.addEventListener('mouseleave', () => { activo = false; prev.classList.remove('is-on'); });
+    srv.addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; });
+    const loop = () => {
+      cx += (x - cx) * 0.12; cy += (y - cy) * 0.12;
+      const rot = Math.max(-8, Math.min(8, (x - cx) * 0.08));
+      if (activo) prev.style.transform = `translate3d(${cx}px, ${cy}px, 0) rotate(${rot}deg)`;
+      requestAnimationFrame(loop);
+    };
+    loop();
+  }
+</script>
+
+<style>
+  /* ============ PORTADA ============ */
+  .hero { position: relative; min-height: 100svh; overflow: hidden; display: flex; align-items: center; isolation: isolate; }
+  .hero__in { position: relative; z-index: 2; padding-top: 7rem; padding-bottom: 3.5rem; }
+  .hero__eyebrow { animation: entra 1s var(--ease) both; }
+
+  /* Formas orgánicas */
+  .blobs { position: absolute; inset: 0; z-index: -1; filter: blur(60px); }
+  .blob { position: absolute; border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; animation: blob 18s ease-in-out infinite alternate; }
+  .blob--1 { width: 46vw; height: 46vw; right: -8vw; top: -12vw; background: radial-gradient(circle at 30% 30%, #e9c4ea, var(--lila) 70%); opacity: 0.75; }
+  .blob--2 { width: 34vw; height: 34vw; left: -10vw; bottom: -14vw; background: radial-gradient(circle at 60% 40%, #f6dcef, #d9b3e0); opacity: 0.8; animation-duration: 22s; }
+  .blob--3 { width: 20vw; height: 20vw; left: 42vw; top: 18vh; background: #efd9ee; opacity: 0.6; animation-duration: 14s; }
+  @keyframes blob {
+    0% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; rotate: 0deg; }
+    50% { border-radius: 63% 37% 41% 59% / 55% 62% 38% 45%; }
+    100% { border-radius: 37% 63% 52% 48% / 62% 38% 62% 38%; rotate: 40deg; }
+  }
+
+  /* Piezas flotantes */
+  .flotan { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .flota { position: absolute; border-radius: 14px; box-shadow: 0 30px 60px -25px rgb(60 20 70 / 0.35); object-fit: cover; animation: flota 7s ease-in-out infinite alternate, aparece 1.4s var(--ease) both; }
+  .flota--1 { width: clamp(110px, 12vw, 190px); aspect-ratio: 4/5; right: 9vw; top: 16vh; rotate: 7deg; animation-delay: 0s, 0.5s; }
+  .flota--2 { width: clamp(90px, 10vw, 160px); aspect-ratio: 1; right: 27vw; top: 9vh; rotate: -9deg; animation-delay: -2s, 0.7s; }
+  .flota--3 { width: clamp(100px, 11vw, 160px); aspect-ratio: 1; right: 30vw; bottom: 7vh; rotate: -5deg; animation-delay: -4s, 0.9s; }
+  @keyframes flota { to { transform: translateY(-14px); } }
+  @keyframes entra { from { opacity: 0; transform: translateY(30px); } }
+  @keyframes aparece { from { opacity: 0; scale: 0.7; } }
+
+  /* Nombre gigante */
+  .nombre { font-size: clamp(3.4rem, 14vw, 14rem); line-height: 0.86; letter-spacing: -0.055em; font-weight: 200; margin: 1.4rem 0 2.6rem; }
+  .nombre__linea { display: block; white-space: nowrap; }
+  .nombre__linea--2 { padding-left: 12vw; }
+  .letra { display: inline-block; font-variation-settings: 'wght' 200; transition: font-variation-settings 0.25s ease-out; animation: letra 1.1s var(--ease) both; animation-delay: calc(var(--i) * 45ms + 0.15s); }
+  .nombre__linea--2 .letra:last-child::after { content: '.'; color: var(--lila); font-variation-settings: 'wght' 800; }
+  @keyframes letra { from { opacity: 0; transform: translateY(0.4em) rotate(6deg); } }
+
+  .hero__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; animation: entra 1.2s var(--ease) 0.7s both; }
+  .frase { font-size: clamp(1.25rem, 2.3vw, 2rem); line-height: 1.25; letter-spacing: -0.02em; font-weight: 300; margin: 0; }
+  .rota { display: inline-grid; vertical-align: bottom; overflow: hidden; color: var(--lila-oscuro); font-weight: 600; }
+  .rota__p { grid-area: 1 / 1; transform: translateY(110%); opacity: 0; transition: transform 0.7s var(--ease), opacity 0.7s; white-space: nowrap; }
+  .rota__p.is-on { transform: none; opacity: 1; }
+  .rota__p.is-out { transform: translateY(-110%); opacity: 0; }
+
+  /* Sello circular */
+  .sello { position: relative; flex: none; width: clamp(110px, 11vw, 150px); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--blanco); transition: transform 0.5s var(--ease), background 0.3s; }
+  .sello:hover { transform: scale(1.08); background: var(--lila-oscuro); }
+  .sello svg { position: absolute; inset: 0; animation: gira 16s linear infinite; }
+  .sello text { fill: currentColor; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+  .sello__flecha { font-size: 1.6rem; }
+  @keyframes gira { to { rotate: 360deg; } }
+
+  @media (max-width: 860px) {
+    .flota--2 { display: none; }
+    .flota--1 { top: 12vh; right: 6vw; }
+    .flota--3 { bottom: auto; top: 30vh; right: 18vw; }
+    .blob--1 { width: 80vw; height: 80vw; }
+    .blob--2 { width: 70vw; height: 70vw; }
+    .hero { align-items: flex-end; }
+    .nombre__linea--2 { padding-left: 0; }
+  }
+
+  /* ============ MANIFIESTO ============ */
+  .manifiesto { padding-block: clamp(5rem, 14vw, 11rem); }
+  .manifiesto__txt { font-size: clamp(1.9rem, 4.6vw, 4.2rem); line-height: 1.12; letter-spacing: -0.035em; font-weight: 300; margin: 2rem 0 0; max-width: 22ch; }
+  .w { color: #d9d2db; transition: color 0.4s; }
+  .w.is-on { color: var(--ink); }
+
+  /* ============ PROYECTOS (bloque oscuro) ============ */
+  .hz { position: relative; background: var(--ink); color: var(--blanco); border-radius: 36px 36px 0 0; }
+  .hz .eyebrow, .hz__count { color: #a59fa8; }
+  .hz :global(.card p) { color: #a59fa8; }
+  .hz :global(.card__n) { color: var(--lila); }
+  .hz__sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 2rem; }
+  .hz__fondo { position: absolute; left: 0; bottom: 2vh; margin: 0; white-space: nowrap; font-size: 22vw; font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgb(207 155 208 / 0.22); pointer-events: none; will-change: transform; }
+  .hz__head { position: relative; display: flex; justify-content: space-between; align-items: center; }
+  .hz__count { margin: 0; font-size: var(--fs-small); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .hz__current { color: var(--lila); }
+  .hz__track { position: relative; display: flex; gap: 4vw; padding-inline: var(--pad) 12vw; width: max-content; will-change: transform; }
+  .hz__item { width: min(60vw, 900px); flex: none; }
+  .hz__end { width: min(30vw, 420px); display: flex; flex-direction: column; justify-content: center; gap: 1.2rem; align-items: flex-start; }
+  .hz__end-text { font-size: var(--fs-h2); font-weight: 300; line-height: 1.1; letter-spacing: -0.03em; margin: 0; }
+  .btn--claro { background: var(--lila); color: var(--ink); }
+  .btn--claro:hover { background: var(--blanco); }
+  .hz__bar { position: relative; margin-inline: var(--pad); height: 1px; background: rgb(255 255 255 / 0.15); max-width: calc(var(--max) - 2 * var(--pad)); width: calc(100% - 2 * var(--pad)); align-self: center; }
+  .hz__bar span { display: block; height: 100%; background: var(--lila); transform-origin: left; transform: scaleX(0); }
+
+  @media (max-width: 860px), (prefers-reduced-motion: reduce) {
+    .hz { height: auto !important; padding: 4rem 0 5rem; border-radius: 26px 26px 0 0; }
+    .hz__sticky { position: static; height: auto; overflow: visible; }
+    .hz__count, .hz__bar, .hz__fondo { display: none; }
+    .hz__track { flex-direction: column; width: auto; padding-inline: var(--pad); gap: 3.5rem; }
+    .hz__item, .hz__end { width: 100%; }
+  }
+
+  /* ============ SERVICIOS ============ */
+  .servicios { position: relative; padding-block: clamp(5rem, 12vw, 10rem); }
+  .srv { list-style: none; padding: 0; margin: 2.5rem 0 0; border-top: 1px solid var(--ink); }
+  .srv__item { display: grid; grid-template-columns: 4rem 1fr minmax(0, 26rem); align-items: center; gap: 1rem 2rem; padding: clamp(1.4rem, 3vw, 2.4rem) 0; border-bottom: 1px solid var(--gris-claro); position: relative; }
+  .srv__n { font-size: var(--fs-small); font-weight: 600; color: var(--lila-oscuro); }
+  .srv__t { font-size: clamp(1.8rem, 4vw, 3.6rem); font-weight: 300; letter-spacing: -0.04em; transition: transform 0.6s var(--ease), font-variation-settings 0.6s var(--ease), color 0.3s; font-variation-settings: 'wght' 300; }
+  .srv__p { margin: 0; color: var(--gris); font-size: 0.95rem; }
+  .srv__item:hover .srv__t { transform: translateX(1.2rem); font-variation-settings: 'wght' 650; color: var(--lila-oscuro); }
+  .srv__preview { position: fixed; left: 0; top: 0; z-index: 5; width: clamp(200px, 20vw, 300px); aspect-ratio: 4/5; margin: -160px 0 0 40px; pointer-events: none; opacity: 0; scale: 0.6; transition: opacity 0.35s, scale 0.5s var(--ease); }
+  .srv__preview.is-on { opacity: 1; scale: 1; }
+  .srv__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px; opacity: 0; transition: opacity 0.3s; box-shadow: 0 30px 60px -25px rgb(40 10 50 / 0.45); }
+  .srv__img.is-on { opacity: 1; }
+  @media (max-width: 860px) {
+    .srv__item { grid-template-columns: 2.5rem 1fr; }
+    .srv__p { grid-column: 2; }
+    .srv__preview { display: none; }
+  }
+
+  /* ============ ARCHIVO ============ */
+  .archivo { padding-bottom: clamp(5rem, 12vw, 10rem); overflow: hidden; }
+  .archivo__head h2 { font-size: var(--fs-h1); margin: 1.2rem 0 3rem; }
+  .cintas { display: grid; gap: 1.5rem; rotate: -3deg; margin-inline: -4vw; padding-block: 3rem; }
+  .marquee { overflow: hidden; }
+  .marquee__track { display: flex; gap: 1.5rem; width: max-content; animation: marquee 60s linear infinite; }
+  .marquee--rev .marquee__track { animation-direction: reverse; animation-duration: 75s; }
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(calc(-100% / 3)); } }
+  .pieza { margin: 0; width: clamp(200px, 22vw, 300px); transition: transform 0.5s var(--ease); }
+  .pieza:hover { transform: translateY(-8px) rotate(-1.5deg); }
+  .pieza__img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: var(--lila-suave); }
+  .pieza figcaption { font-size: var(--fs-small); color: var(--gris); padding-top: 0.8rem; display: flex; flex-direction: column; }
+  .pieza figcaption strong { color: var(--ink); font-weight: 600; }
+
+  /* ============ SOBRE MÍ ============ */
+  .sobre { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 7vw, 7rem); align-items: center; padding-bottom: clamp(5rem, 12vw, 10rem); }
+  .sobre__foto-wrap { position: relative; }
+  .sobre__foto { border-radius: 200px 200px var(--radius) var(--radius); overflow: hidden; background: var(--lila-suave); }
+  .sobre__foto :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .sobre__foto-wrap:hover :global(img) { transform: scale(1.04); }
+  .sobre__sticker { position: absolute; right: -1.5rem; bottom: 12%; display: grid; place-items: center; text-align: center; width: 8.5rem; aspect-ratio: 1; border-radius: 50%; background: var(--lila); color: var(--ink); font-weight: 600; line-height: 1.15; font-size: 1rem; rotate: -12deg; box-shadow: 0 18px 40px -18px rgb(60 20 70 / 0.5); animation: flota 4s ease-in-out infinite alternate; }
+  .sobre h2 { font-size: var(--fs-h1); margin: 1.2rem 0 2rem; }
+  .sobre__txt > p { color: var(--gris); max-width: 52ch; }
+  .sobre__datos { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 1rem; font-size: 0.95rem; }
+  .sobre__datos li { border-top: 1px solid var(--gris-claro); padding-top: 1rem; display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; }
+  .sobre__datos span { color: var(--gris); font-size: var(--fs-small); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+  @media (max-width: 860px) {
+    .sobre { grid-template-columns: 1fr; }
+    .sobre__foto-wrap { max-width: 420px; }
+    .sobre__sticker { right: -0.5rem; width: 7rem; font-size: 0.9rem; }
+    .sobre__datos li { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+</style>

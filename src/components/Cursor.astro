@@ -1,0 +1,42 @@
+---
+// Cursor personalizado (solo en computador; en celular no aparece).
+// Agrega data-cursor="Texto" a cualquier enlace para mostrar ese texto al pasar el mouse.
+---
+<div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+<script>
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const el = document.querySelector<HTMLElement>('.cursor');
+  const label = el?.querySelector<HTMLElement>('.cursor__label');
+  if (fine && !reduce && el && label) {
+    document.documentElement.classList.add('has-cursor');
+    let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+    addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; el.classList.add('is-on'); }, { passive: true });
+    document.addEventListener('mouseleave', () => el.classList.remove('is-on'));
+    const loop = () => {
+      cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
+      el.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      requestAnimationFrame(loop);
+    };
+    loop();
+    document.addEventListener('mouseover', (e) => {
+      const t = (e.target as HTMLElement).closest<HTMLElement>('a, button, [data-cursor]');
+      el.classList.toggle('is-link', !!t);
+      const txt = t?.dataset.cursor ?? '';
+      label.textContent = txt;
+      el.classList.toggle('is-label', !!txt);
+    });
+  }
+</script>
+
+<style>
+  .cursor { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+  .cursor.is-on { opacity: 1; }
+  .cursor::before { content: ''; position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--lila); mix-blend-mode: multiply; transition: transform 0.35s var(--ease), background 0.3s; }
+  .cursor.is-link::before { transform: scale(3); background: var(--lila-suave); mix-blend-mode: normal; opacity: 0.9; }
+  .cursor.is-label::before { transform: scale(6.5); background: var(--ink); opacity: 1; }
+  .cursor__label { position: absolute; transform: translate(-50%, -50%); color: var(--blanco); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; opacity: 0; transition: opacity 0.2s; }
+  .cursor.is-label .cursor__label { opacity: 1; }
+  :global(html.has-cursor), :global(html.has-cursor a), :global(html.has-cursor button) { cursor: none; }
+</style>

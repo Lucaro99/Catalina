@@ -1,0 +1,30 @@
+---
+import { sitio } from '../data/sitio';
+const year = new Date().getFullYear();
+---
+<footer class="footer" id="contacto">
+  <div class="wrap">
+    <p class="eyebrow">Contacto</p>
+    <h2 class="footer__title">¿Tienes un proyecto?<br /><span class="acento">Hablemos.</span></h2>
+    <a class="footer__mail" href={`mailto:${sitio.email}`}>{sitio.email} <span aria-hidden="true">↗</span></a>
+    <div class="footer__bottom">
+      <ul>
+        {sitio.redes.map((r) => <li><a href={r.url} target="_blank" rel="noopener">{r.nombre}</a></li>)}
+      </ul>
+      <p>© {year} {sitio.nombre} · {sitio.ciudad}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--ink); color: var(--blanco); padding: clamp(5rem, 12vw, 9rem) 0 2.5rem; }
+  .footer .eyebrow { color: #a59fa8; }
+  .footer__title { font-size: var(--fs-h1); margin: 1.5rem 0 2.5rem; }
+  .footer .acento { color: var(--lila); }
+  .footer__mail { font-size: clamp(1.2rem, 2.6vw, 2rem); font-weight: 300; border-bottom: 1px solid #4a444d; padding-bottom: 0.2em; transition: border-color 0.3s, color 0.3s; }
+  .footer__mail:hover { color: var(--lila); border-color: var(--lila); }
+  .footer__bottom { margin-top: clamp(4rem, 10vw, 7rem); display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; align-items: center; font-size: var(--fs-small); color: #a59fa8; border-top: 1px solid #2e2930; padding-top: 1.5rem; }
+  .footer__bottom ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.6rem; margin: 0; padding: 0; }
+  .footer__bottom a:hover { color: var(--blanco); }
+  .footer__bottom p { margin: 0; }
+</style>

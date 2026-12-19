@@ -1,0 +1,36 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Cursor from '../components/Cursor.astro';
+import { sitio } from '../data/sitio';
+
+interface Props { title?: string; description?: string; }
+const { title, description = `${sitio.nombre} · ${sitio.cargo} en ${sitio.ciudad}. Identidad de marca, diseño web, contenido para redes y editorial.` } = Astro.props;
+const fullTitle = title ? `${title} · ${sitio.nombre}` : `${sitio.nombre} · ${sitio.cargo}`;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <Cursor />
+    <Nav />
+    <main><slot /></main>
+    <Footer />
+    <script>
+      // Animación de aparición al hacer scroll
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
