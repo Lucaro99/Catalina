@@ -34,6 +34,8 @@ const proyectos = defineCollection({
           }),
         )
         .default([]),
+      // Videos (reels, historias): el archivo va en public/videos y aquí se escribe '/videos/nombre.mp4'
+      videos: z.array(z.object({ src: z.string(), texto: z.string().optional() })).default([]),
     }),
 });
 
