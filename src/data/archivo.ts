@@ -9,6 +9,7 @@ import ronner from '../assets/archivo/ronner.jpg';
 import lilipink from '../assets/archivo/lilipink.jpg';
 import calendario from '../assets/archivo/calendario.jpg';
 import acrp from '../assets/archivo/acrp.jpg';
+import datalog from '../assets/archivo/datalog.jpg';
 
 export const archivo = [
   {
@@ -35,6 +36,11 @@ export const archivo = [
     img: universidad, titulo: 'Universidad Internacional Online', tipo: 'Branding · key visual',
     texto: 'Prueba técnica en tres partes: propuesta de logo, key visual para el Máster en Preparación Física y Deportiva y animación de un personaje. El público eran personas de 25 a 40 años que estudian 100 % en línea.',
     datos: ['Logo', 'Key visual', 'Animación'],
+  },
+  {
+    img: datalog, titulo: 'DataLog', tipo: 'Interfaz de app web',
+    texto: 'Interfaz para la app web de DataLog: inicio de sesión con doble verificación, recuperación de contraseña, página de inicio y el módulo de seguridad para crear, administrar y listar usuarios. Formularios, menús y tablas siguen la identidad de la marca.',
+    datos: ['UI', 'App web', 'Illustrator', '2024'],
   },
   {
     img: acrp, titulo: 'LawFirm ACRP', tipo: 'Logotipo y web',
