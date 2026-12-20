@@ -2,7 +2,7 @@
 titulo: Rediseño web ICQ24
 cliente: ICQ24 International
 anio: '2026'
-categoria: Diseño y desarrollo web
+categoria: Diseño web y redes sociales
 rol: Diseño y construcción en Odoo del home, el nav, el footer, 4 páginas de Soluciones y 9 de Five9
 duracion: En ICQ24 desde abril de 2025
 frase: Una web enterprise, limpia y luminosa para una empresa de tecnología para contact centers.
@@ -31,6 +31,12 @@ galeria:
   - { img: ../../assets/icq24/soluciones-movil.jpg, tipo: movil, ancho: tercio, texto: Soluciones en móvil }
   - { img: ../../assets/icq24/soluciones.jpg, tipo: web, texto: Soluciones · Contact Center & CX }
   - { img: ../../assets/icq24/footer.jpg, tipo: imagen, texto: Footer }
+  - { img: ../../assets/icq24/post-30-segundos.jpg, tipo: imagen, ancho: tercio, texto: Carrusel · Los primeros 30 segundos de una llamada }
+  - { img: ../../assets/icq24/post-cambio-silencioso.jpg, tipo: imagen, ancho: tercio, texto: Carrusel · El cambio silencioso en las operaciones }
+  - { img: ../../assets/icq24/post-saturacion.jpg, tipo: imagen, ancho: tercio, texto: Carrusel · Saturación y predicción de demanda }
+  - { img: ../../assets/icq24/post-google-cloud.jpg, tipo: imagen, ancho: tercio, texto: Post · ICQ24 es Google Cloud Partner }
+  - { img: ../../assets/icq24/post-whatsapp.jpg, tipo: imagen, ancho: tercio, texto: Post · Identificar clientes en WhatsApp }
+  - { img: ../../assets/icq24/post-ia-opere-bien.jpg, tipo: imagen, ancho: tercio, texto: Post · Tener IA ya no es la ventaja }
 ---
 
 ## Contexto
@@ -51,3 +57,7 @@ Documenté todo en un sistema de diseño (colores, tipografía, espaciado, sombr
 ## Qué diseñé
 
 El home, el nav con sus menús desplegables, el footer, las 4 páginas de Soluciones y las 9 páginas de Five9, en escritorio y en móvil.
+
+## Redes sociales
+
+Además de la web, diseño los posts y carruseles de redes sociales de ICQ24 con la misma línea: azul ICQ24, Montserrat, fotos de personas recortadas y un dato o pregunta fuerte en la portada para frenar el scroll. En 2026 llevo más de 15 carruseles y 30 posts.
