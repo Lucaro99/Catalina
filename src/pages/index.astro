@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { sitio } from '../data/sitio';
 import { archivo } from '../data/archivo';
-import foto from '../assets/catalina.jpg';
+import foto from '../assets/catalina-recorte.png';
 import '@fontsource-variable/playfair-display'; // letra con serifa del sticker "Cata"
 // Imágenes que aparecen al pasar el mouse por cada servicio (mismo orden que sitio.servicios)
 import srv1 from '../assets/srv-identidad.jpg';
@@ -165,7 +165,7 @@ const filas = [archivo.slice(0, mitad), archivo.slice(mitad)];
   <section class="sobre wrap" id="sobre-mi">
     <div class="sobre__foto-wrap" data-reveal>
       <div class="sobre__foto">
-        <Image src={foto} alt={`Foto de ${sitio.nombre}`} widths={[400, 700]} sizes="(max-width: 860px) 80vw, 35vw" />
+        <Image src={foto} alt={`Foto de ${sitio.nombre}`} widths={[400, 700, 1000]} sizes="(max-width: 860px) 80vw, 35vw" format="webp" />
       </div>
       <span class="sobre__sticker" aria-hidden="true"><span>Hola, soy</span><em>Cata <i>✦</i></em></span>
     </div>
@@ -482,9 +482,11 @@ const filas = [archivo.slice(0, mitad), archivo.slice(mitad)];
   /* ============ SOBRE MÍ ============ */
   .sobre { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 7vw, 7rem); align-items: center; padding-bottom: clamp(5rem, 12vw, 10rem); }
   .sobre__foto-wrap { position: relative; }
-  .sobre__foto { border-radius: 200px 200px var(--radius) var(--radius); overflow: hidden; background: var(--lila-suave); }
-  .sobre__foto :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 1.2s var(--ease); }
-  .sobre__foto-wrap:hover :global(img) { transform: scale(1.04); }
+  /* Arco lila de fondo; la foto recortada sale por arriba del arco */
+  .sobre__foto-wrap { padding-top: 16%; }
+  .sobre__foto { position: relative; aspect-ratio: 4 / 5; border-radius: 999px 999px var(--radius) var(--radius); background: var(--lila-suave); }
+  .sobre__foto :global(img) { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; clip-path: inset(-60% 0 0 0 round 0 0 var(--radius) var(--radius)); transform-origin: 50% 100%; transition: transform 1.2s var(--ease); }
+  .sobre__foto-wrap:hover :global(img) { transform: scale(1.03); }
   .sobre__sticker { position: absolute; right: -1.5rem; bottom: 12%; display: grid; place-items: center; text-align: center; width: 8.5rem; aspect-ratio: 1; border-radius: 50%; background: var(--lila); color: var(--ink); font-weight: 600; line-height: 1.15; font-size: 1rem; rotate: -12deg; box-shadow: 0 18px 40px -18px rgb(60 20 70 / 0.5); animation: flota 4s ease-in-out infinite alternate; }
   .sobre__sticker { align-content: center; gap: 0.15rem; }
   .sobre__sticker span { font-size: 0.95rem; font-weight: 500; letter-spacing: 0.02em; }
