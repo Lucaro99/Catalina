@@ -8,6 +8,7 @@ import funca from '../assets/archivo/funca.jpg';
 import ronner from '../assets/archivo/ronner.jpg';
 import lilipink from '../assets/archivo/lilipink.jpg';
 import calendario from '../assets/archivo/calendario.jpg';
+import acrp from '../assets/archivo/acrp.jpg';
 
 export const archivo = [
   {
@@ -34,6 +35,11 @@ export const archivo = [
     img: universidad, titulo: 'Universidad Internacional Online', tipo: 'Branding · key visual',
     texto: 'Prueba técnica en tres partes: propuesta de logo, key visual para el Máster en Preparación Física y Deportiva y animación de un personaje. El público eran personas de 25 a 40 años que estudian 100 % en línea.',
     datos: ['Logo', 'Key visual', 'Animación'],
+  },
+  {
+    img: acrp, titulo: 'LawFirm ACRP', tipo: 'Logotipo y web',
+    texto: 'Logotipo para un bufete de abogados en dos propuestas: una tipográfica en línea, sobre blanco, y otra apilada en serif sobre azul noche. Incluye la maqueta de la página web y las tarjetas de presentación.',
+    datos: ['Logotipo', 'Diseño web', 'Papelería', '2021'],
   },
   {
     img: calendario, titulo: 'Calendario 2021', tipo: 'Editorial',
