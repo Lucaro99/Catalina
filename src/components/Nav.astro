@@ -28,9 +28,14 @@ const enlaces = [
   btn?.addEventListener('click', () => {
     const open = nav?.classList.toggle('is-open');
     btn.setAttribute('aria-expanded', String(open));
+    document.documentElement.style.overflow = open ? 'hidden' : '';
   });
   document.querySelectorAll('.nav__links a').forEach((a) =>
-    a.addEventListener('click', () => nav?.classList.remove('is-open')),
+    a.addEventListener('click', () => {
+      nav?.classList.remove('is-open');
+      btn?.setAttribute('aria-expanded', 'false');
+      document.documentElement.style.overflow = '';
+    }),
   );
   // Al bajar el nav se esconde para no tapar el contenido; al subir vuelve a aparecer.
   let last = window.scrollY;
@@ -67,6 +72,9 @@ const enlaces = [
     .nav.is-open .nav__toggle span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
     nav { position: fixed; inset: 0; background: var(--bg); display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity 0.4s; z-index: -1; }
     .nav.is-open nav { opacity: 1; pointer-events: auto; }
+    /* El desenfoque de la barra encierra al menú fijo en la franja del nav: se quita mientras está abierto. */
+    .nav.is-open { backdrop-filter: none; background: var(--bg); box-shadow: none; transform: none; }
+    nav { height: 100dvh; }
     .nav__links { flex-direction: column; text-align: center; gap: 1.4rem; font-size: 2rem; font-weight: 300; }
   }
 </style>
